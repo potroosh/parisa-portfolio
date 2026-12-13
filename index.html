@@ -424,6 +424,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 .mv{position:relative;flex:none;height:min(84svh,820px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
 .mv.wide{height:auto;width:min(100%,960px);aspect-ratio:16/9}
 .mv video,.mv img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.mv .pvw{position:absolute;inset:0;object-fit:cover}
+.mv video.main{position:relative;opacity:0;transition:opacity .35s}
+.mv video.main.ready{opacity:1}
+.mv .spin{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;z-index:2}
+.mv .spin.off{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
 .minfo{flex:1}
 .minfo .eye{color:var(--acc)}
 .minfo h3{font-size:clamp(30px,3.2vw,48px);line-height:1.02;margin:10px 0 12px}
@@ -551,7 +557,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?startPv(e.t
 function bindCards(root){
   root.querySelectorAll('button.card').forEach(c=>{
     c.addEventListener('click',()=>openM(+c.dataset.i,c));
-    if(hoverable){c.addEventListener('mouseenter',()=>startPv(c));c.addEventListener('mouseleave',()=>stopPv(c))}else io.observe(c);
+    if(hoverable){c.addEventListener('mouseenter',()=>{startPv(c);c._pf=setTimeout(()=>prefetch(W[+c.dataset.i].id),120)});c.addEventListener('mouseleave',()=>clearTimeout(c._pf));c.addEventListener('mouseleave',()=>stopPv(c))}else io.observe(c);
   });
 }
 /* unfold: each tile springs out from the centre column of the grid */
@@ -575,14 +581,23 @@ bindCards($('amberRow'));render();
 const C=[['c1','Cover title · FORFX'],['c2','Cover title · FORFX'],['c3','Cover title · FORFX'],['c4','Story hook · FORFX'],['c5','AI concept · GTA style New Year campaign'],['c6','AI concept · Trader in a parallel world']];
 $('crow').innerHTML=C.map((c,i)=>`<button class="rv" style="--d:${i}" data-img="${c[0]}" data-t="${esc(c[1])}" aria-label="${esc(c[1])}"><img src="img/${c[0]}.jpg" alt="${esc(c[1])}" loading="lazy"></button>`).join('');
 
+/* full-video prefetch: starts buffering on hover so a click plays at once */
+const FULL=new Map();
+function getFull(id){let v=FULL.get(id);if(!v){v=document.createElement('video');v.playsInline=true;v.preload='auto';v.setAttribute('controlsList','nodownload noremoteplayback noplaybackrate');v.disablePictureInPicture=true;v.setAttribute('disableRemotePlayback','');v.poster=`p/${id}.jpg`;v.src=`v/${id}.mp4`;FULL.set(id,v)}
+  FULL.delete(id);FULL.set(id,v);while(FULL.size>8){const [k,old]=FULL.entries().next().value;if(old.isConnected)break;old.removeAttribute('src');old.load();FULL.delete(k)}return v}
+const prefetch=id=>{if(id&&!W.find(w=>w.id===id&&w.c==='ig'))getFull(id)};
 /* modal */
 const M=$('modal'),mv=$('mv'),mbox=$('mbox');
 let mi=-1;const vids=W.map((w,i)=>i).filter(i=>W[i].c!=='ig');
 function openM(i,from){
   mi=i;const w=W[i];
   mv.classList.toggle('wide',w.w);mbox.classList.toggle('wide',w.w);
-  mv.innerHTML=`<video controls autoplay playsinline controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture disableRemotePlayback poster="p/${w.id}.jpg"></video>`;
-  const v=mv.querySelector('video');v.src=`v/${w.id}.mp4`;v.play().catch(()=>{});
+  mv.innerHTML=`<video class="pvw" muted loop playsinline autoplay src="pv/${w.id}.mp4"></video><span class="spin"></span>`;
+  const v=getFull(w.id);v.className='main';v.controls=true;v.muted=false;mv.appendChild(v);
+  const ready=()=>{v.classList.add('ready');mv.querySelector('.spin')?.classList.add('off')};
+  if(v.readyState>=3)ready();else{v.addEventListener('playing',ready,{once:true});v.addEventListener('canplay',ready,{once:true})}
+  v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+  [1,-1].forEach(d=>{const k=vids.indexOf(i);prefetch(W[vids[(k+d+vids.length)%vids.length]].id)});
   $('mcat').textContent=CATS[w.c];$('mt').textContent=w.t;$('mr').textContent=w.r+(w.v?` · ${w.v} views`:'');
   document.querySelector('.mnav').style.display='';
   M.classList.add('open');document.body.style.overflow='hidden';$('mx').focus();
@@ -597,7 +612,7 @@ function openImg(id,t){
   document.querySelector('.mnav').style.display='none';
   M.classList.add('open');document.body.style.overflow='hidden';
 }
-function closeM(){M.classList.remove('open');setTimeout(()=>{if(!M.classList.contains('open'))mv.innerHTML=''},350);document.body.style.overflow=''}
+function closeM(){M.querySelectorAll('video').forEach(v=>v.pause());M.classList.remove('open');setTimeout(()=>{if(!M.classList.contains('open'))mv.innerHTML=''},350);document.body.style.overflow=''}
 const step=d=>{if(mi<0)return;const k=vids.indexOf(mi);openM(vids[(k+d+vids.length)%vids.length])};
 $('mx').addEventListener('click',closeM);$('mprev').addEventListener('click',()=>step(-1));$('mnext').addEventListener('click',()=>step(1));
 M.addEventListener('click',e=>{if(e.target===M)closeM()});
