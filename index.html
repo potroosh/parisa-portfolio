@@ -36,8 +36,10 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em}
 <style>
 .bar{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:20px;padding:8px 8px 8px 20px;border-radius:20px;background:rgba(18,18,22,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--line),0 20px 40px -20px rgba(0,0,0,.6);animation:barIn 1s .1s var(--E) both}
 @keyframes barIn{from{opacity:0;transform:translate(-50%,-30px)}}
-.brand{font-weight:600;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
-.brand span{color:var(--mut);font-weight:400}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:750;font-size:18px;letter-spacing:-.05em;line-height:1}
+.brand .mk{width:32px;height:32px;border-radius:10px;background:var(--acc);color:#0a0a0c;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.04em;transition:transform .5s var(--E),border-radius .5s var(--E)}
+.brand:hover .mk{transform:rotate(-12deg) scale(1.06);border-radius:50%}
+.brand b{font-weight:750}
 .links{display:flex;gap:4px;margin:0 auto}
 .links a{padding:9px 14px;border-radius:12px;font-size:14.5px;color:#cfcdd4;transition:background .2s,color .2s}
 .links a:hover,.links a.cur{background:rgba(255,255,255,.08);color:var(--ink)}
@@ -57,7 +59,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em}
 }
 </style>
 <header class="bar" id="bar">
-  <a class="brand" href="#top">Parisa <span>Otroosh</span></a>
+  <a class="brand" href="#top" aria-label="Parisa Otroosh, back to top"><span class="mk" aria-hidden="true">PO</span><b>Parisa Otroosh</b></a>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="links">Menu</button>
   <nav class="links" id="links" aria-label="Main"><a href="#about">About</a><a href="#works">Works</a><a href="#process">Process</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <span class="stat"><i></i>Open to new projects · Istanbul</span>
@@ -93,7 +95,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em}
 <section class="hero" id="top" style="padding:0">
   <div class="ring" aria-hidden="true"><div class="stage" id="stage"></div></div>
   <div class="hl">
-    <div class="eye">Hi, I’m Parisa Otroosh</div>
     <h1 id="h1">Social Media Strategist &amp; AI Content Producer</h1>
     <a class="cta" href="#contact"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Begin a project</a>
   </div>
@@ -113,7 +114,7 @@ section{padding:clamp(90px,12vw,150px) 0 0}
 .big .wd{opacity:.16;transition:opacity .25s linear}
 .big .wd.hi{color:var(--acc)}
 .about .txt{margin-top:28px;max-width:62ch;color:#c9c7ce;font-size:17px}
-.ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--card);clip-path:inset(12% 12% 12% 12% round 26px);transition:clip-path 1.4s var(--E)}
+.ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;background:var(--card);clip-path:inset(12% 12% 12% 12% round 26px);transition:clip-path 1.4s var(--E)}
 .ph.in{clip-path:inset(0 0 0 0 round 26px)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transition:transform 1.6s var(--E)}
 .ph.in img{transform:scale(1)}
@@ -145,7 +146,7 @@ section{padding:clamp(90px,12vw,150px) 0 0}
       <p class="big" id="big">I’m Parisa, a social media strategist and scriptwriter in Istanbul. I write the ideas and hooks that make people stop, watch and share, and I’ve led media teams across fintech, real estate and startups. One of my Reels reached 8.1M views.</p>
       <p class="txt rv">Today I pair strong storytelling with AI. I produce AI videos with Seedance, Magnific, Higgsfield and more, build motion graphics in code with Claude, and use prompting and automation to research, write and produce faster. I built Amber, an AI travel influencer, myself from the first idea to the finished videos.</p>
     </div>
-    <div class="ph" id="ph"><img src="img/parisa-about.jpg" alt="Portrait of Parisa Otroosh in a studio" loading="lazy" width="900" height="1200"><div class="tag"><span>Persian · English · Turkish</span><b>Istanbul</b></div></div>
+    <div class="ph" id="ph"><img src="img/parisa-about.jpg" alt="Portrait of Parisa Otroosh sitting in a red chair in a studio" loading="lazy" width="1086" height="1448"><div class="tag"><span>Persian · English · Turkish</span><b>Istanbul</b></div></div>
   </div>
   <div class="stats" id="stats">
     <div><b data-n="8.1" data-f="1" data-s="M">8.1M</b><span>views on a single Reel</span></div>
