@@ -290,7 +290,7 @@ section{padding:clamp(90px,12vw,150px) 0 0}
 </div></section>
 
 <style>
-.pm{height:420vh;padding:0;margin-top:clamp(90px,12vw,150px);background:#f6f6f4;color:#111214}
+.pm{height:300vh;padding:0;margin-top:clamp(90px,12vw,150px);background:#f6f6f4;color:#111214}
 .pm .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .aura{position:absolute;inset:-20%;filter:blur(80px);opacity:.75}
 .aura i{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;animation:drift 14s ease-in-out infinite alternate}
@@ -659,10 +659,8 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('video,img'))e.pre
 /* prompt motion scene */
 const PM=[
  {h:'Give it a <span class="grad">prompt</span>',p:'Amber, a travel influencer in a green coat and orange scarf, at Kız Kulesi at golden hour, cinematic, 9:16',m:'Seedance',v:'kiz-kulesi-with-animation'},
- {h:'Any style. <span class="grad">Any model.</span>',p:'A crowded old bazaar at dusk, warm lantern light, slow push in, documentary look',m:'Magnific',v:'ai-bazaar'},
  {h:'Any style. <span class="grad">Any model.</span>',p:'A woman in a red dress on a giant billboard above a rainy street at night, reflections',m:'Higgsfield',v:'ai-billboard'},
- {h:'Any style. <span class="grad">Any model.</span>',p:'Aerial over a wild river at sunrise, mist, fast drone flight close to the water',m:'Nano Banana',v:'ai-nature'},
- {h:'Then I <span class="grad">direct it</span>',p:'Hook in the first 3 seconds, quick pacing, warm film grade, captions in Persian',m:'Claude',v:'new-year-ai'},
+ {h:'Then I <span class="grad">direct it</span>',p:'Amber with a vintage boombox, playful mood, hook in the first 3 seconds, quick pacing, warm film grade',m:'Nano Banana',v:'post-2'},
 ];
 const roll=$('roll'),res=$('res'),strip=$('strip'),ptxt=$('ptxt'),pmh=$('pmh'),wash=$('wash'),pcap=$('pcap'),scene=$('scene'),sliders=$('sliders'),proc=$('process');
 roll.innerHTML=PM.map(s=>`<span>${esc(s.m)}</span>`).join('');
